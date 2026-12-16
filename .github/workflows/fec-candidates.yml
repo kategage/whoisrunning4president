@@ -8,7 +8,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
 
 concurrency:
   group: fec-candidates
@@ -18,8 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - name: Fetch filings from the FEC
@@ -34,8 +33,3 @@ jobs:
           git commit -m "Refresh FEC presidential filings"
           git pull --rebase
           git push
-      - name: Rebuild the site
-        # Pushes made with the built-in token may not start a Pages build.
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api --method POST "repos/${{ github.repository }}/pages/builds"
