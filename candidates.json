@@ -1,4 +1,5 @@
-{"electionYear":2028,"checkedAt":"2026-12-16T21:13:53.343Z","filings":560,"candidates":[
+{"electionYear":2028,"checkedAt":"2026-12-17T16:42:26.205Z","filings":561,"candidates":[
+{"ids":["P80011778"],"name":"Matthew Vogeler","party":"Independent","group":"ind","state":"CO","filed":"2026-12-16","added":"2026-12-17","raised":0,"spent":0,"through":null,"active":false},
 {"ids":["P60024866"],"name":"Eric Lewis Treace","party":"Republican","group":"rep","state":"IN","filed":"2026-12-15","added":"2026-12-15","raised":0,"spent":0,"through":null,"active":false},
 {"ids":["P80011752"],"name":"Jamie Craighead","party":"Democratic","group":"dem","state":"FL","filed":"2026-12-15","added":"2026-12-15","raised":0,"spent":0,"through":null,"active":false},
 {"ids":["P80011737"],"name":"Corbet Dale Nichols","party":"Republican","group":"rep","state":"GA","filed":"2026-12-14","added":"2026-12-14","raised":0,"spent":0,"through":null,"active":false},
@@ -99,7 +100,7 @@
 {"ids":["P80010788"],"name":"Christopher Michael Laforge","party":"Democratic","group":"dem","state":"LA","filed":"2026-10-11","added":"2026-10-11","raised":2976.86,"spent":2476.86,"through":"2026-10-31","active":false},
 {"ids":["P80010770"],"name":"Nakia Ricks","party":"Democratic","group":"dem","state":"LA","filed":"2026-10-10","added":"2026-10-10","raised":0,"spent":0,"through":null,"active":false},
 {"ids":["P80008220"],"name":"Edward William Searls Jr.","party":"Green","group":"other","state":"IA","filed":"2026-10-07","added":"2025-09-12","raised":0,"spent":0,"through":null,"active":false},
-{"ids":["P80010739"],"name":"Jeremy Wade Levan","party":"Independent","group":"ind","state":"TX","filed":"2026-10-07","added":"2026-10-07","raised":345.13,"spent":300.13,"through":"2026-10-31","active":false},
+{"ids":["P80010739"],"name":"Jeremy Wade Levan","party":"Independent","group":"ind","state":"TX","filed":"2026-10-07","added":"2026-10-07","raised":345.13,"spent":300.13,"through":"2026-11-30","active":false},
 {"ids":["P80010721"],"name":"Michelle Lee Moore","party":"Democratic","group":"dem","state":"WA","filed":"2026-10-07","added":"2026-10-07","raised":0,"spent":0,"through":null,"active":false},
 {"ids":["P80010747"],"name":"William Brooke Webb Jr.","party":"Republican","group":"rep","state":"OK","filed":"2026-10-07","added":"2026-10-07","raised":0,"spent":0,"through":null,"active":false},
 {"ids":["P80010705"],"name":"Kari Anne Engle","party":"Independent American","group":"other","state":"AL","filed":"2026-10-05","added":"2026-10-05","raised":0,"spent":0,"through":null,"active":false},
