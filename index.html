@@ -65,6 +65,12 @@
   .controls label{font-size:14px;font-weight:700;color:var(--muted)}
   .controls label:first-child{flex:1 1 240px}
   input,select{display:block;width:100%;height:46px;margin-top:4px;padding:0 12px;font:inherit;color:var(--ink);background:#fff;border:1px solid #7F9BAC;border-radius:6px}
+  .parties{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;border:0}
+  .parties legend{padding:0;margin:0 0 6px;font-size:14px;font-weight:700;color:var(--muted)}
+  .parties button{margin:0;height:40px;padding:0 16px;font-size:15px;color:var(--navy);background:#fff;border:2px solid var(--navy);border-radius:999px}
+  .parties button:hover{background:var(--panel)}
+  .parties button[aria-pressed="true"]{color:#fff;background:var(--navy)}
+  .parties button span{font-weight:400;opacity:.8}
   .count{margin:0 0 8px;font-size:15px;color:var(--muted)}
   button{margin-top:24px;height:48px;padding:0 24px;font:inherit;font-weight:700;color:#fff;background:var(--navy);border:0;border-radius:6px;cursor:pointer}
   button:hover{background:#0B4770}
@@ -115,14 +121,18 @@
     <p class="intro">Each name links to that person’s record at the FEC.</p>
     <div class="controls">
       <label>Search by name<input type="search" id="q" autocomplete="off"></label>
-      <label>Party<select id="party">
-        <option value="">All parties</option><option value="dem">Democratic</option><option value="rep">Republican</option>
-        <option value="ind">Independent or none</option><option value="other">Other parties</option>
-      </select></label>
       <label>Sort by<select id="sort">
         <option value="filed">Latest filing</option><option value="raised">Most raised</option><option value="name">Name</option>
       </select></label>
     </div>
+    <fieldset class="parties" id="party">
+      <legend>Party</legend>
+      <button type="button" data-group="" aria-pressed="true">All</button>
+      <button type="button" data-group="rep" aria-pressed="false">Republican</button>
+      <button type="button" data-group="dem" aria-pressed="false">Democrat</button>
+      <button type="button" data-group="ind" aria-pressed="false">Independent</button>
+      <button type="button" data-group="other" aria-pressed="false">Libertarian/other</button>
+    </fieldset>
     <p class="count" id="count" role="status"></p>
     <table>
       <thead><tr><th>Name</th><th>Party</th><th>State</th><th>Latest filing</th><th class="num">Raised</th></tr></thead>
@@ -226,6 +236,18 @@
     money(c.raised, "Raised"), money(c.spent, "Spent"), cell(through(c), "date", "Through"))));
 
   let limit = 50;
+  let group = "";
+  const partyButtons = [...$("party").querySelectorAll("button")];
+  for (const b of partyButtons) {
+    const total = b.dataset.group ? people.filter((c) => c.group === b.dataset.group).length : people.length;
+    b.append(" ", Object.assign(document.createElement("span"), { textContent: n(total) }));
+    b.addEventListener("click", () => {
+      group = b.dataset.group;
+      for (const x of partyButtons) x.setAttribute("aria-pressed", x === b);
+      limit = 50;
+      draw();
+    });
+  }
   const fold = (s) => s.normalize("NFD").replace(/[^\p{L}\p{N} ]/gu, "").toLowerCase();
   const surname = (c) => c.name.replace(/ (Jr\.|Sr\.|II|III|IV|V)$/, "").split(" ").at(-1);
   const sorts = {
@@ -235,17 +257,16 @@
   };
   function draw() {
     const words = fold($("q").value).split(" ").filter(Boolean);
-    const group = $("party").value;
     const hits = people.filter((c) => (!group || c.group === group) && words.every((w) => fold(c.name).includes(w)))
       .sort(sorts[$("sort").value]);
     $("all").replaceChildren(...hits.slice(0, limit).map((c) => row(cell(link(c), "name"), cell(c.party), cell(c.state ?? ""),
       cell(day(c.filed), "date", "Filed"), money(c.raised, "Raised"))));
     $("count").textContent = hits.length
       ? `Showing ${n(Math.min(limit, hits.length))} of ${n(hits.length)}`
-      : "No one matches. Try a last name, or set the party to All parties.";
+      : "No one matches. Try a last name, or choose All under Party.";
     $("more").hidden = hits.length <= limit;
   }
-  for (const id of ["q", "party", "sort"]) $(id).addEventListener("input", () => { limit = 50; draw(); });
+  for (const id of ["q", "sort"]) $(id).addEventListener("input", () => { limit = 50; draw(); });
   $("more").addEventListener("click", () => { limit += 100; draw(); });
   draw();
   $("lists").hidden = false;
