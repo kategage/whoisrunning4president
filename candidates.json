@@ -1,6 +1,10 @@
-{"electionYear":2028,"checkedAt":"2026-12-17T16:42:26.205Z","filings":561,"candidates":[
+{"electionYear":2028,"checkedAt":"2026-12-18T16:22:19.704Z","filings":566,"candidates":[
+{"ids":["P80011828"],"name":"Paige Sundance Marchand Mincieli","party":"Republican","group":"rep","state":"FL","filed":"2026-12-17","added":"2026-12-18","raised":0,"spent":0,"through":null,"active":false},
+{"ids":["P80011810"],"name":"Rachel Azadeh Turki","party":"Other party","group":"other","state":"CA","filed":"2026-12-17","added":"2026-12-18","raised":0,"spent":0,"through":null,"active":false},
+{"ids":["P60024866"],"name":"Eric Lewis Treace","party":"Republican","group":"rep","state":"IN","filed":"2026-12-16","added":"2026-12-15","raised":0,"spent":0,"through":null,"active":false},
+{"ids":["P80011786"],"name":"Joel Micah Greenberg","party":"No party listed","group":"ind","state":"FL","filed":"2026-12-16","added":"2026-12-18","raised":0,"spent":0,"through":null,"active":false},
 {"ids":["P80011778"],"name":"Matthew Vogeler","party":"Independent","group":"ind","state":"CO","filed":"2026-12-16","added":"2026-12-17","raised":0,"spent":0,"through":null,"active":false},
-{"ids":["P60024866"],"name":"Eric Lewis Treace","party":"Republican","group":"rep","state":"IN","filed":"2026-12-15","added":"2026-12-15","raised":0,"spent":0,"through":null,"active":false},
+{"ids":["P80011794","P80011802"],"name":"Wesley Mitchell Lewison","party":"No party listed","group":"ind","state":"MS","filed":"2026-12-16","added":"2026-12-18","raised":0,"spent":0,"through":null,"active":false},
 {"ids":["P80011752"],"name":"Jamie Craighead","party":"Democratic","group":"dem","state":"FL","filed":"2026-12-15","added":"2026-12-15","raised":0,"spent":0,"through":null,"active":false},
 {"ids":["P80011737"],"name":"Corbet Dale Nichols","party":"Republican","group":"rep","state":"GA","filed":"2026-12-14","added":"2026-12-14","raised":0,"spent":0,"through":null,"active":false},
 {"ids":["P80011745"],"name":"Hans and Bri Truelson","party":"No party listed","group":"ind","state":"TX","filed":"2026-12-14","added":"2026-12-14","raised":0,"spent":0,"through":null,"active":false},
