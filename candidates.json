@@ -1,4 +1,7 @@
-{"electionYear":2028,"checkedAt":"2026-12-18T16:22:19.704Z","filings":566,"candidates":[
+{"electionYear":2028,"checkedAt":"2026-12-19T15:30:27.196Z","filings":568,"candidates":[
+{"ids":["P80011844"],"name":"Alexander Roberts General Brewer Voss","party":"Republican","group":"rep","state":"WA","filed":"2026-12-18","added":"2026-12-19","raised":0,"spent":0,"through":null,"active":false},
+{"ids":["P80011836"],"name":"Anthony Holliman","party":"Democratic","group":"dem","state":"OH","filed":"2026-12-18","added":"2026-12-19","raised":0,"spent":0,"through":null,"active":false},
+{"ids":["P40013534"],"name":"John Damms","party":"Republican","group":"rep","state":"PA","filed":"2026-12-18","added":"2023-06-07","raised":0,"spent":0,"through":null,"active":false},
 {"ids":["P80011828"],"name":"Paige Sundance Marchand Mincieli","party":"Republican","group":"rep","state":"FL","filed":"2026-12-17","added":"2026-12-18","raised":0,"spent":0,"through":null,"active":false},
 {"ids":["P80011810"],"name":"Rachel Azadeh Turki","party":"Other party","group":"other","state":"CA","filed":"2026-12-17","added":"2026-12-18","raised":0,"spent":0,"through":null,"active":false},
 {"ids":["P60024866"],"name":"Eric Lewis Treace","party":"Republican","group":"rep","state":"IN","filed":"2026-12-16","added":"2026-12-15","raised":0,"spent":0,"through":null,"active":false},
@@ -392,7 +395,6 @@
 {"ids":["P80007636"],"name":"Ronald F Lovelace","party":"Republican","group":"rep","state":"WA","filed":"2025-05-16","added":"2025-05-16","raised":0,"spent":0,"through":null,"active":false},
 {"ids":["P60022993"],"name":"Neil J. Gillespie","party":"Unaffiliated","group":"ind","state":"FL","filed":"2025-05-15","added":"2016-09-11","raised":0,"spent":0,"through":null,"active":false},
 {"ids":["P80007628"],"name":"Adam Bin His Highne Alwaleed","party":"LKP","group":"other","state":"CA","filed":"2025-05-07","added":"2025-05-07","raised":0,"spent":0,"through":null,"active":false},
-{"ids":["P40013534"],"name":"John Damms","party":"Republican","group":"rep","state":"PA","filed":"2025-05-02","added":"2023-06-07","raised":0,"spent":0,"through":null,"active":false},
 {"ids":["P80007610"],"name":"Miesha Danelle Perkins","party":"Other party","group":"other","state":"LA","filed":"2025-04-29","added":"2025-04-29","raised":0,"spent":0,"through":null,"active":false},
 {"ids":["P80007602"],"name":"Hugo E Valdez-Garcia","party":"Libertarian","group":"other","state":"UT","filed":"2025-04-28","added":"2025-04-28","raised":0,"spent":0,"through":null,"active":false},
 {"ids":["P60005949"],"name":"Tina Jayne Hahn","party":"Independent","group":"ind","state":"AZ","filed":"2025-04-28","added":"2015-03-03","raised":0,"spent":0,"through":null,"active":false},
