@@ -85,6 +85,22 @@
     .controls label{flex:1 1 130px}
   }
 
+  .pace{display:flex;flex-wrap:wrap;gap:12px 48px;margin:0 0 20px}
+  .pace div{font-size:15px;color:var(--muted)}
+  .pace b{display:block;font-size:36px;font-weight:900;line-height:1.1;color:var(--navy)}
+  .chart{position:relative}
+  .chart svg{display:block;overflow:visible}
+  .chart .bar,.chart text{pointer-events:none}
+  .chart .bar{fill:var(--navy)}
+  .chart .bar.part{fill:var(--dot)}
+  .chart .hit:hover + .bar{fill:#0B4770}
+  .chart .hit:hover + .bar.part{fill:#8FB8CC}
+  .chart .grid{stroke:var(--rule)}
+  .chart text{font:13px Lato,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--muted)}
+  .chart .tip{position:absolute;pointer-events:none;background:var(--navy);color:#fff;font-size:14px;padding:6px 10px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-100%);margin-top:-8px}
+  .chart-note{margin:12px 0 0;font-size:15px;color:var(--muted);max-width:42em}
+  .ruled{border-top:1px solid var(--rule)}
+
   .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:28px 48px}
   .notes h3{margin:0 0 6px;font-size:18px;font-weight:900;color:var(--navy)}
   .notes p{margin:0}
@@ -117,6 +133,14 @@
   </div></section>
 
   <section><div class="wrap">
+    <h2>How fast people are filing</h2>
+    <p class="intro">New filings each month since the 2024 election.</p>
+    <div class="pace" id="pace"></div>
+    <div class="chart" id="chart"></div>
+    <p class="chart-note" id="chart-note"></p>
+  </div></section>
+
+  <section class="ruled"><div class="wrap">
     <h2>Everyone who has filed</h2>
     <p class="intro">Each name links to that person’s record at the FEC.</p>
     <div class="controls">
@@ -234,6 +258,82 @@
 
   $("active").append(...active.map((c) => row(cell(link(c), "name"), cell(c.party), cell(c.state ?? ""),
     money(c.raised, "Raised"), money(c.spent, "Spent"), cell(through(c), "date", "Through"))));
+
+  // New filings per month since the last election, by each person's latest Form 2 date.
+  const ym = (d) => d.toISOString().slice(0, 7);
+  const start = "2024-11", end = ym(checked);
+  const months = [];
+  for (const d = new Date(start + "-01T00:00Z"); ym(d) <= end; d.setUTCMonth(d.getUTCMonth() + 1)) months.push(ym(d));
+  const perMonth = Object.fromEntries(months.map((m) => [m, 0]));
+  let earlier = 0;
+  for (const c of people) {
+    if (!c.filed) continue;
+    const m = c.filed.slice(0, 7);
+    if (m in perMonth) perMonth[m]++;
+    else if (m < start) earlier++;
+  }
+  const monthName = (m, long) => new Date(m + "-01T00:00Z").toLocaleDateString("en-US",
+    { timeZone: "UTC", month: long ? "long" : "short", year: long ? "numeric" : undefined });
+  const done = months.slice(0, -1);
+  const avg = (ms) => Math.round(ms.reduce((s, m) => s + perMonth[m], 0) / ms.length);
+  const stat = (v, t) => { const d = document.createElement("div"); d.append(bold(n(v)), t); return d; };
+  $("pace").replaceChildren(stat(avg(done.slice(-6)), "a month, past 6 months"),
+    stat(avg(done.slice(-18, -6)), "a month, the 12 months before"));
+  $("chart-note").textContent = "Counted by each person’s most recent filing date, so someone who filed again is counted in the later month. " +
+    `${monthName(end, true)} is not over yet. ${n(earlier)} people last filed before November 2024 and are not shown.`;
+
+  const svgNS = "http://www.w3.org/2000/svg";
+  const mk = (tag, attrs, text) => {
+    const el = document.createElementNS(svgNS, tag);
+    for (const k in attrs) el.setAttribute(k, attrs[k]);
+    if (text != null) el.textContent = text;
+    return el;
+  };
+  const tip = Object.assign(document.createElement("div"), { className: "tip", hidden: true });
+  let chartWidth = 0;
+  function drawChart() {
+    const W = $("chart").clientWidth;
+    if (!W || W === chartWidth) return;
+    chartWidth = W;
+    const narrow = W < 600, H = narrow ? 240 : 300, L = 32, B = 28, T = 24, plotH = H - B - T;
+    const step = (W - L) / months.length, bw = Math.max(4, step - (narrow ? 3 : 6));
+    const max = Math.max(10, Math.ceil(Math.max(...months.map((m) => perMonth[m])) / 10) * 10);
+    const y = (v) => T + plotH - (v / max) * plotH;
+    const svg = mk("svg", { width: W, height: H, role: "img",
+      "aria-label": `Bar chart of new filings per month since November 2024. About ${avg(done.slice(-6))} a month over the past 6 months.` });
+    for (let v = 0; v <= max; v += 10) {
+      svg.append(mk("line", { class: "grid", x1: L, x2: W, y1: y(v), y2: y(v) }),
+        mk("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }, v));
+    }
+    months.forEach((m, i) => {
+      const x = L + i * step + (step - bw) / 2, v = perMonth[m], h = y(0) - y(v), r = Math.min(4, h / 2), mid = x + bw / 2;
+      svg.append(mk("rect", { class: "hit", x: L + i * step, y: T, width: step, height: plotH, fill: "transparent", "data-i": i }),
+        mk("path", { class: m === end ? "bar part" : "bar",
+          d: `M${x},${y(0)}V${y(v) + r}q0,-${r} ${r},-${r}h${bw - 2 * r}q${r},0 ${r},${r}V${y(0)}Z` }));
+      const mo = +m.slice(5), yr = "’" + m.slice(2, 4);
+      const lab = narrow ? (mo === 1 ? `Jan ${yr}` : "") : i === 0 || mo === 1 ? `${monthName(m)} ${yr}` : mo % 3 === 1 ? monthName(m) : "";
+      if (lab) svg.append(mk("text", { x: mid, y: H - 6, "text-anchor": "middle" }, lab));
+      // On phones the bars are too thin to center the label, so it sits right-aligned above the last two bars.
+      if (m === end) svg.append(narrow
+        ? mk("text", { x: W, y: y(Math.max(v, perMonth[months[i - 1]] ?? 0)) - 8, "text-anchor": "end" }, "so far")
+        : mk("text", { x: mid, y: y(v) - 8, "text-anchor": "middle" }, "so far"));
+    });
+    $("chart").replaceChildren(svg, tip);
+    const show = (e) => {
+      const hit = e.target.closest(".hit");
+      if (!hit) { tip.hidden = true; return; }
+      const m = months[hit.dataset.i];
+      tip.textContent = `${monthName(m, true)}: ${n(perMonth[m])} ${m === end ? "so far" : "filed"}`;
+      tip.hidden = false;
+      const cx = L + hit.dataset.i * step + step / 2, half = tip.offsetWidth / 2;
+      tip.style.left = Math.min(Math.max(cx, half), W - half) + "px";
+      tip.style.top = y(perMonth[m]) + "px";
+    };
+    svg.addEventListener("pointerover", show);
+    svg.addEventListener("click", show);
+    svg.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") tip.hidden = true; });
+  }
+  new ResizeObserver(drawChart).observe($("chart"));
 
   let limit = 50;
   let group = "";
