@@ -1,5 +1,8 @@
-{"electionYear":2028,"checkedAt":"2026-12-22T17:36:45.186Z","filings":571,"candidates":[
+{"electionYear":2028,"checkedAt":"2026-12-23T17:27:07.598Z","filings":573,"candidates":[
+{"ids":["P80011893"],"name":"Ferris Eanfar","party":"Democratic","group":"dem","state":"OR","filed":"2026-12-22","added":"2026-12-23","raised":0,"spent":0,"through":null,"active":false},
+{"ids":["P80011885"],"name":"Jeffrey Alan I Benson","party":"Democratic","group":"dem","state":"NY","filed":"2026-12-22","added":"2026-12-23","raised":0,"spent":0,"through":null,"active":false},
 {"ids":["P80011877"],"name":"Dimitri Kapurani","party":"Democratic","group":"dem","state":"IL","filed":"2026-12-21","added":"2026-12-22","raised":0,"spent":0,"through":null,"active":false},
+{"ids":["P80011786"],"name":"Joel Micah Greenberg","party":"No party listed","group":"ind","state":"FL","filed":"2026-12-21","added":"2026-12-18","raised":0,"spent":0,"through":null,"active":false},
 {"ids":["P80011851"],"name":"Connor Beaty","party":"Communist","group":"other","state":"NE","filed":"2026-12-19","added":"2026-12-21","raised":0,"spent":0,"through":null,"active":false},
 {"ids":["P80011869"],"name":"Gerald Matthew Snyder","party":"Independent","group":"ind","state":"FL","filed":"2026-12-19","added":"2026-12-21","raised":0,"spent":0,"through":null,"active":false},
 {"ids":["P80011844"],"name":"Alexander Roberts General Brewer Voss","party":"Republican","group":"rep","state":"WA","filed":"2026-12-18","added":"2026-12-19","raised":0,"spent":0,"through":null,"active":false},
@@ -8,7 +11,6 @@
 {"ids":["P80011828"],"name":"Paige Sundance Marchand Mincieli","party":"Republican","group":"rep","state":"FL","filed":"2026-12-17","added":"2026-12-18","raised":0,"spent":0,"through":null,"active":false},
 {"ids":["P80011810"],"name":"Rachel Azadeh Turki","party":"Other party","group":"other","state":"CA","filed":"2026-12-17","added":"2026-12-18","raised":0,"spent":0,"through":null,"active":false},
 {"ids":["P60024866"],"name":"Eric Lewis Treace","party":"Republican","group":"rep","state":"IN","filed":"2026-12-16","added":"2026-12-15","raised":0,"spent":0,"through":null,"active":false},
-{"ids":["P80011786"],"name":"Joel Micah Greenberg","party":"No party listed","group":"ind","state":"FL","filed":"2026-12-16","added":"2026-12-18","raised":0,"spent":0,"through":null,"active":false},
 {"ids":["P80011778"],"name":"Matthew Vogeler","party":"Independent","group":"ind","state":"CO","filed":"2026-12-16","added":"2026-12-17","raised":0,"spent":0,"through":null,"active":false},
 {"ids":["P80011794","P80011802"],"name":"Wesley Mitchell Lewison","party":"No party listed","group":"ind","state":"MS","filed":"2026-12-16","added":"2026-12-18","raised":0,"spent":0,"through":null,"active":false},
 {"ids":["P80011752"],"name":"Jamie Craighead","party":"Democratic","group":"dem","state":"FL","filed":"2026-12-15","added":"2026-12-15","raised":0,"spent":0,"through":null,"active":false},
@@ -465,7 +467,7 @@
 {"ids":["P80006893","P80006901"],"name":"Brandon Loron Whorley","party":"Democratic","group":"dem","state":"TX","filed":"2024-11-19","added":"2024-11-19","raised":0,"spent":0,"through":null,"active":false},
 {"ids":["P80006927"],"name":"Eric Walleck","party":"Republican","group":"rep","state":"IL","filed":"2024-11-19","added":"2024-11-19","raised":0,"spent":0,"through":null,"active":false},
 {"ids":["P80006869"],"name":"Ashley Powell","party":"Democratic","group":"dem","state":"MI","filed":"2024-11-16","added":"2024-11-16","raised":0,"spent":0,"through":null,"active":false},
-{"ids":["P40021677"],"name":"Marquita Nichole Harrell","party":"Democratic","group":"dem","state":"TX","filed":"2024-11-16","added":"2024-10-20","raised":0,"spent":0,"through":null,"active":false},
+{"ids":["P40021677"],"name":"Marquita Nichole Harrell","party":"Democratic","group":"dem","state":"TX","filed":"2024-11-16","added":"2024-10-20","raised":0,"spent":0,"through":"2026-12-22","active":false},
 {"ids":["P80006851"],"name":"Dustin Vaughn Rorex","party":"Democratic","group":"dem","state":"AR","filed":"2024-11-14","added":"2024-11-14","raised":0,"spent":0,"through":null,"active":false},
 {"ids":["P00016154"],"name":"Michael Harbour","party":"No party listed","group":"ind","state":"OR","filed":"2024-11-13","added":"2020-05-26","raised":0,"spent":0,"through":null,"active":false},
 {"ids":["P40016354"],"name":"Harvey Wizard","party":"Independent","group":"ind","state":"FL","filed":"2024-11-10","added":"2023-11-12","raised":0,"spent":0,"through":null,"active":false},
