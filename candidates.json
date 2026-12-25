@@ -1,4 +1,5 @@
-{"electionYear":2028,"checkedAt":"2026-12-24T17:21:22.439Z","filings":574,"candidates":[
+{"electionYear":2028,"checkedAt":"2026-12-25T17:16:11.585Z","filings":575,"candidates":[
+{"ids":["P80011919"],"name":"Carl Stacey Harris","party":"Independent","group":"ind","state":"NC","filed":"2026-12-23","added":"2026-12-25","raised":0,"spent":0,"through":null,"active":false},
 {"ids":["P80011901"],"name":"Nam Luu Pham","party":"Democratic","group":"dem","state":"GA","filed":"2026-12-23","added":"2026-12-24","raised":0,"spent":0,"through":null,"active":false},
 {"ids":["P80011893"],"name":"Ferris Eanfar","party":"Democratic","group":"dem","state":"OR","filed":"2026-12-22","added":"2026-12-23","raised":0,"spent":0,"through":null,"active":false},
 {"ids":["P80011885"],"name":"Jeffrey Alan I Benson","party":"Democratic","group":"dem","state":"NY","filed":"2026-12-22","added":"2026-12-23","raised":0,"spent":0,"through":null,"active":false},
@@ -117,7 +118,7 @@
 {"ids":["P80010721"],"name":"Michelle Lee Moore","party":"Democratic","group":"dem","state":"WA","filed":"2026-10-07","added":"2026-10-07","raised":0,"spent":0,"through":null,"active":false},
 {"ids":["P80010747"],"name":"William Brooke Webb Jr.","party":"Republican","group":"rep","state":"OK","filed":"2026-10-07","added":"2026-10-07","raised":0,"spent":0,"through":null,"active":false},
 {"ids":["P80010705"],"name":"Kari Anne Engle","party":"Independent American","group":"other","state":"AL","filed":"2026-10-05","added":"2026-10-05","raised":0,"spent":0,"through":null,"active":false},
-{"ids":["P80009475"],"name":"Alaine Elizabeth Giuliani","party":"No party listed","group":"ind","state":"NY","filed":"2026-10-01","added":"2026-04-29","raised":0,"spent":0,"through":"2026-11-23","active":false},
+{"ids":["P80009475"],"name":"Alaine Elizabeth Giuliani","party":"No party listed","group":"ind","state":"NY","filed":"2026-10-01","added":"2026-04-29","raised":0,"spent":0,"through":"2026-12-31","active":false},
 {"ids":["P80010697"],"name":"William Day","party":"Independent","group":"ind","state":"UT","filed":"2026-10-01","added":"2026-10-01","raised":0,"spent":0,"through":null,"active":false},
 {"ids":["P80010473"],"name":"Michael Luigi Martino","party":"Independent","group":"ind","state":"NY","filed":"2026-09-30","added":"2026-09-16","raised":0,"spent":0,"through":null,"active":false},
 {"ids":["P80010689"],"name":"Jeffrey Wilder","party":"Republican","group":"rep","state":"PA","filed":"2026-09-27","added":"2026-09-27","raised":0,"spent":0,"through":null,"active":false},
